@@ -1,5 +1,5 @@
 {
-  "name": "CareerPath AI",
+  "name": "CareerPathFinder AI",
   "description": "An AI-powered career counseling tool that analyzes your high school subjects and grades to recommend the perfect future career path, featuring a dedicated academic advisor chatbot.",
   "requestFramePermissions": [
     "microphone"

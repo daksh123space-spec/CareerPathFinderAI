@@ -2,12 +2,8 @@
 import { GoogleGenAI, Type, GenerateContentResponse, Chat } from "@google/genai";
 import { UserGrade, CareerRecommendation } from "../types";
 
-const getAIClient = () => {
-  return new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
-};
-
 export const getCareerRecommendations = async (grades: UserGrade[]): Promise<CareerRecommendation[]> => {
-  const ai = getAIClient();
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   const subjectList = grades.map(g => `${g.subject}: ${g.grade}`).join(', ');
   
   const prompt = `As a world-class career counselor, analyze the following high school subjects and grades: ${subjectList}. 
@@ -16,7 +12,7 @@ export const getCareerRecommendations = async (grades: UserGrade[]): Promise<Car
   Be specific and encouraging.`;
 
   const response = await ai.models.generateContent({
-    model: 'gemini-3-flash-preview',
+    model: 'gemini-3-pro-preview',
     contents: prompt,
     config: {
       responseMimeType: "application/json",
@@ -52,7 +48,7 @@ export const getCareerRecommendations = async (grades: UserGrade[]): Promise<Car
 };
 
 export const createChatSession = (systemContext: string): Chat => {
-  const ai = getAIClient();
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   return ai.chats.create({
     model: 'gemini-3-pro-preview',
     config: {
